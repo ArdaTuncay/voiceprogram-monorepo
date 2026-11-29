@@ -10,8 +10,8 @@ export const RELEASE = {
   version: '1.0.0',
   /** Shown as "Sürüm 1.0" — the patch number only when it isn't zero. */
   label: '1.0',
-  date: null as string | null,
-  sizeMb: null as number | null,
+  date: '2026-11-29' as string | null,
+  sizeMb: 112.9 as number | null,
   downloadUrl:
     'https://github.com/ArdaTuncay/voiceprogram-monorepo/releases/download/desktop-v1.0.0/Zircle-Setup-1.0.0.exe',
 };
