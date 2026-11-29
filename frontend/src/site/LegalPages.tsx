@@ -1,14 +1,15 @@
 import type { ReactNode } from 'react';
 import { useT, useLanguageStore } from '../i18n';
 import SiteLayout, { PageHero } from './SiteLayout';
+import { RELEASE, formatReleaseDate } from './release';
 import type { SitePage } from './siteHome';
 
 /*
  * The privacy policy (/gizlilik) and terms of use (/kosullar). The text is
  * a first draft written from what the app really does (see the git history
  * of this file for the review), and is in Turkish only until it has had a
- * legal review. Filled in with the owner's answers on 20 Nov 2026; only the
- * "Son güncelleme" date is set on the launch day.
+ * legal review. Filled in with the owner's answers on 20 Nov 2026; the
+ * "Son güncelleme" date follows the release date (release.ts).
  */
 
 interface Section {
@@ -29,7 +30,7 @@ function LegalPage({ current, title, intro, sections, seeAlso }: {
 
   return (
     <SiteLayout current={current} title={title}>
-      <PageHero eyebrow={t('Yasal')} title={title} lead={t('Son güncelleme: {date}', { date: '[yayın tarihi]' })} />
+      <PageHero eyebrow={t('Yasal')} title={title} lead={t('Son güncelleme: {date}', { date: RELEASE.date ? formatReleaseDate(RELEASE.date, language) : '' })} />
       <section className="site-container site-section-flush site-legal">
         <nav aria-label={t('İçindekiler')} className="site-legal-toc">
           <span>{t('İçindekiler')}</span>
