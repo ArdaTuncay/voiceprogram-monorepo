@@ -61,13 +61,19 @@ defmodule Backend.WatchParty do
   defp ensure_room(room_id) do
     case Registry.lookup(Backend.WatchParty.Registry, room_id) do
       [{pid, _}] ->
-        pid
+        # The Registry drops a stopped room's entry asynchronously, so the
+        # entry can briefly point at a dead pid; treat that as "no room".
+        if Process.alive?(pid), do: pid, else: start_room(room_id)
 
       [] ->
-        case DynamicSupervisor.start_child(Backend.WatchParty.Supervisor, {Room, room_id}) do
-          {:ok, pid} -> pid
-          {:error, {:already_started, pid}} -> pid
-        end
+        start_room(room_id)
+    end
+  end
+
+  defp start_room(room_id) do
+    case DynamicSupervisor.start_child(Backend.WatchParty.Supervisor, {Room, room_id}) do
+      {:ok, pid} -> pid
+      {:error, {:already_started, pid}} -> pid
     end
   end
 
